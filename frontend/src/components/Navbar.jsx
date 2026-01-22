@@ -2,7 +2,7 @@ import React from 'react'
 import { useEffect } from 'react';
 import { useState } from 'react';
 import Login from './Login';
-
+import { Link } from 'react-router-dom';
 function Navbar() {
 
   
@@ -25,7 +25,7 @@ function Navbar() {
   <>
    <li><a href="/">Home</a></li>
    <li><a href='/course'>Course</a></li>
-   <li><a>Contact</a></li>
+   <li><Link to="/contact">Contact</Link></li>
    <li><a>About</a></li>
   </>
   );

@@ -3,9 +3,11 @@ import { useEffect } from 'react';
 import { useState } from 'react';
 import Login from './Login';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthProvider';
+import Logout from './Logout';
 function Navbar() {
+  const[authUser,setAuthUser]=useAuth()
 
-  
   const [sticky,setsticky]=useState(false)
   useEffect(()=>{
     const handleScroll= () => {
@@ -80,12 +82,19 @@ function Navbar() {
   </svg>
 </label>
 </div> 
+{
+  authUser ? (
+  <Logout /> 
+  ):(
+
     <a className="bg-black text-white p-2 rounded-md hover:bg-slate-800 duration-300 cursor-pointer"
     onClick={()=>
       document.getElementById("my_modal_3").showModal()}
     >
       Login
     </a>
+  )
+    }
   </div>
  </div>
 </div>
